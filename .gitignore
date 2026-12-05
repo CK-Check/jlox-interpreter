@@ -1,5 +1,5 @@
-# Created by https://mrkandreev.name/snippets/gitignore-generator/#Java,Windows
-# Edit at https://mrkandreev.name/snippets/gitignore-generator/#Java,Windows
+# Created by https://mrkandreev.name/snippets/gitignore-generator/#Java,Windows,VisualStudioCode
+# Edit at https://mrkandreev.name/snippets/gitignore-generator/#Java,Windows,VisualStudioCode
 
 ### Java ###
 # Compiled class file
@@ -52,4 +52,20 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
-# End of https://mrkandreev.name/snippets/gitignore-generator/#Java,Windows
+### VisualStudioCode ###
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Local History for Visual Studio Code
+.history/
+
+### VisualStudioCode Patch ###
+# Ignore all local history of files
+.history
+.ionide
+
+# End of https://mrkandreev.name/snippets/gitignore-generator/#Java,Windows,VisualStudioCode
