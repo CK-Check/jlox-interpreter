@@ -23,6 +23,14 @@ class Resolver implements Expr.Visitor<Void>, Stmt.Visitor<Void>
         METHOD
     }
 
+    private enum ClassType
+    {
+        NONE,
+        CLASS
+    }
+
+    private ClassType currentClass = ClassType.NONE;
+
     void resolve(List<Stmt> statements)
     {
         for(Stmt statement:statements)
@@ -43,8 +51,14 @@ class Resolver implements Expr.Visitor<Void>, Stmt.Visitor<Void>
     @Override
     public Void visitClassStmt(Stmt.Class stmt)
     {
+        ClassType enclosingClass = currentClass;
+        currentClass = ClassType.CLASS;
+
         declare(stmt.name);
         define(stmt.name);
+
+        beginScope();
+        scopes.peek().put("this", true);
 
         for(Stmt.Function method:stmt.methods)
         {
@@ -52,6 +66,9 @@ class Resolver implements Expr.Visitor<Void>, Stmt.Visitor<Void>
             resolveFunction(method, declaration);
         }
 
+        endScope();
+
+        currentClass = enclosingClass;
         return null;
     }
 
@@ -187,6 +204,19 @@ class Resolver implements Expr.Visitor<Void>, Stmt.Visitor<Void>
     {
         resolve(expr.value);
         resolve(expr.object);
+        return null;
+    }
+
+    @Override
+    public Void visitThisExpr(Expr.This expr)
+    {
+        if(currentClass == ClassType.NONE)
+        {
+            Lox.error(expr.keyword, "Can't use 'this' outside of a class.");
+            return null;
+        }
+    
+        resolveLocal(expr, expr.keyword);
         return null;
     }
 
